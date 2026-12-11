@@ -348,8 +348,8 @@ jekyll-archives:
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: ["数据结构与算法", "计算机网络", "数值计算", "medium", "google"]
+display_categories: ["数据结构与算法", "计算机网络", "数值计算", "external-posts"]
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar

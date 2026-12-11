@@ -1,5 +1,5 @@
 ---
-title: 'SearchingAndSorting'
+title: "SearchingAndSorting"
 date: 2025-05-15
 permalink: /posts/2025/05/searching-and-sorting/
 tags:
@@ -23,10 +23,11 @@ categories:
 
 ### 折半查找
 
-***折半查找速度最快***
-**规避整数溢出的办法：**```int mid = low +((high - low)/2)```
+_**折半查找速度最快**_
+**规避整数溢出的办法：**`int mid = low +((high - low)/2)`
 
 **折半查找的判定树特点**：
+
 1. 折半查找的判定树一定是**平衡二叉树**，**失败节点有 $n+1$ 个**
 2. 折半查找的时间复杂度为$O(log_2n)$
 
