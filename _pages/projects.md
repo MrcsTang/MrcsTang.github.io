@@ -1,11 +1,11 @@
 ---
 layout: page
-title: 项目
+title: projects
 permalink: /projects/
-description: 研究与开发项目。
+description: A growing collection of your cool projects.
 nav: true
 nav_order: 3
-display_categories: []
+display_categories: [work, fun]
 horizontal: false
 ---
 
