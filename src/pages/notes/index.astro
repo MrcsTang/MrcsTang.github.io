@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { noteSections } from "../../data/note-sections";
+
+const notes = await getCollection("notes");
+const dateFor = (entry: (typeof notes)[number]) => entry.data.date ?? entry.data.updatedAt;
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(date);
+const entriesFor = (sectionId: string) =>
+  notes
+    .filter((entry) => entry.data.section === sectionId)
+    .sort((a, b) => (dateFor(b)?.getTime() ?? 0) - (dateFor(a)?.getTime() ?? 0));
+---
+
+<SiteLayout title="Notes" current="notes">
+  <main id="main-content" class="single-page page-width">
+    <header class="page-heading">
+      <h1>Notes</h1>
+      <p>Study notes, paper readings, and observations in progress.</p>
+    </header>
+
+    <div class="notes-sections">
+      {noteSections.map((section) => {
+        const entries = entriesFor(section.id);
+        return (
+          <section class="notes-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+            <div class="notes-section__heading">
+              <div>
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                <p>{section.description}</p>
+              </div>
+              <span class="notes-count" aria-label={`${entries.length} notes`}>{entries.length}</span>
+            </div>
+
+            {entries.length > 0 ? (
+              <ul class="note-list">
+                {entries.map((entry) => {
+                  const date = dateFor(entry);
+                  return (
+                    <li class="note-entry">
+                      <div class="note-entry__main">
+                        <h3><a href={`/notes/${entry.data.slug}/`}>{entry.data.title}</a></h3>
+                        <div class="note-tags">
+                          {entry.data.tags.map((tag) => <span>{tag}</span>)}
+                        </div>
+                      </div>
+                      {date && (
+                        <time datetime={date.toISOString()}>
+                          {entry.data.date ? formatDate(date) : `Updated ${formatDate(date)}`}
+                        </time>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p class="empty-state">Short observations and unfinished thoughts will be collected here.</p>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  </main>
+</SiteLayout>

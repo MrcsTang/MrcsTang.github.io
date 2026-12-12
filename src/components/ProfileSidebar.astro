@@ -1,0 +1,22 @@
+---
+import AcademicLinks from "./AcademicLinks.astro";
+import { profile } from "../data/site";
+---
+
+<aside class="profile-sidebar" aria-label="Profile and academic links">
+  <img
+    class="profile-photo"
+    src="/images/profile.jpg"
+    width="742"
+    height="1080"
+    alt="Portrait of Marcus Tang"
+    fetchpriority="high"
+  />
+  <h1 class="profile-name">
+    <span class="profile-name__english">{profile.name}</span>
+    <span class="profile-name__chinese">（{profile.chineseName}）</span>
+  </h1>
+  <p class="profile-identity">{profile.identity}</p>
+  <h2 class="profile-links-heading">Academic Links</h2>
+  <AcademicLinks />
+</aside>

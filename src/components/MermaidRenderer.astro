@@ -1,0 +1,22 @@
+<script>
+  const blocks = document.querySelectorAll('pre[data-language="mermaid"]');
+
+  if (blocks.length > 0) {
+    for (const block of blocks) {
+      const diagram = document.createElement("div");
+      diagram.className = "mermaid-diagram";
+      diagram.textContent = block.textContent ?? "";
+      block.replaceWith(diagram);
+    }
+
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "neutral",
+      fontFamily: "Instrument Sans Variable, sans-serif",
+    });
+
+    await mermaid.run({ querySelector: ".mermaid-diagram" });
+  }
+</script>

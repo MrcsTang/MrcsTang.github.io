@@ -1,0 +1,15 @@
+---
+import { education } from "../data/site";
+---
+
+<ol class="education-list">
+  {education.map((entry) => (
+    <li class="education-entry">
+      <div class="education-entry__heading">
+        <h3>{entry.institution}</h3>
+        <p>{entry.dates}</p>
+      </div>
+      <p class="education-entry__credential">{entry.credential}</p>
+    </li>
+  ))}
+</ol>

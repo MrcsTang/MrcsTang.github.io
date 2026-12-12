@@ -1,0 +1,15 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { projects } from "../data/projects";
+---
+
+<SiteLayout title="Projects" current="projects">
+  <main id="main-content" class="single-page page-width">
+    <header class="page-heading">
+      <h1>Projects</h1>
+      <p>Research and engineering projects.</p>
+    </header>
+    <ProjectList projects={projects} />
+  </main>
+</SiteLayout>

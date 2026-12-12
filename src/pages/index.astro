@@ -1,0 +1,45 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ProfileSidebar from "../components/ProfileSidebar.astro";
+import PublicationList from "../components/PublicationList.astro";
+import EducationList from "../components/EducationList.astro";
+import { profile } from "../data/site";
+import { authorNotes, publications } from "../data/publications";
+---
+
+<SiteLayout
+  title="About"
+  description="Academic profile, research interests, publications, education, and contact links for Marcus Tang."
+  current="about"
+>
+  <main id="main-content" class="about-layout page-width">
+    <ProfileSidebar />
+    <div class="about-content">
+      <section class="research-intro" aria-labelledby="research-interests-title">
+        <p class="research-statement">{profile.introduction}</p>
+        <div class="research-interests">
+          <h2 id="research-interests-title">Research interests</h2>
+          <ul>
+            {profile.interests.map((interest) => <li>{interest}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="selected-publications-title">
+        <div class="section-heading">
+          <h2 id="selected-publications-title">Selected Publications</h2>
+          <a class="section-link" href="/publications/">All publications</a>
+        </div>
+        <p class="author-note">{authorNotes}</p>
+        <PublicationList items={publications} />
+      </section>
+
+      <section class="content-section" aria-labelledby="education-title">
+        <div class="section-heading">
+          <h2 id="education-title">Education</h2>
+        </div>
+        <EducationList />
+      </section>
+    </div>
+  </main>
+</SiteLayout>

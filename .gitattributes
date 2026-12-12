@@ -1,2 +1,6 @@
-# Force LF line endings, needed for Docker to work on Windows
-*.sh text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.webp binary

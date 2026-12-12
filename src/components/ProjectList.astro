@@ -1,0 +1,43 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+{projects.length > 0 ? (
+  <ol class="project-list">
+    {projects.map((project) => (
+      <li class="project-entry">
+        {project.thumbnail && (
+          <img class="project-thumbnail" src={project.thumbnail} alt="" width="240" height="160" />
+        )}
+        <div class="project-entry__content">
+          <div class="project-entry__title-row">
+            <h2>{project.title}</h2>
+            <span>{project.status}</span>
+          </div>
+          <p>{project.summary}</p>
+          <div class="project-entry__links">
+            {project.links.map((link) => <a href={link.href}>{link.label}</a>)}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+) : (
+  <section class="project-placeholder" aria-label="Projects collection">
+    <h2>Projects in progress</h2>
+    <p>Project descriptions, status, links, and figures will appear here when they are ready to share.</p>
+    <div class="project-fields" aria-label="Project information fields">
+      <span>Title</span>
+      <span>Summary</span>
+      <span>Status</span>
+      <span>Links</span>
+      <span>Figure</span>
+    </div>
+  </section>
+)}

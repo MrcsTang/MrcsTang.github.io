@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import MermaidRenderer from "../../components/MermaidRenderer.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import { noteSections } from "../../data/note-sections";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+  return notes.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const sectionTitle = noteSections.find((section) => section.id === entry.data.section)?.title ?? "Notes";
+const date = entry.data.date ?? entry.data.updatedAt;
+const dateText = date
+  ? new Intl.DateTimeFormat("en", { month: "long", day: "numeric", year: "numeric" }).format(date)
+  : undefined;
+---
+
+<SiteLayout title={entry.data.title} current="notes" description={entry.data.paperTitle ?? entry.data.title}>
+  <main id="main-content" class="article-page page-width">
+    <a class="back-link" href="/notes/">All notes</a>
+    <div class="article-layout">
+      <article class="note-article">
+        <header class="article-heading">
+          <p class="article-section">{sectionTitle}</p>
+          <h1>{entry.data.title}</h1>
+          {entry.data.paperTitle && <p class="article-paper-title">{entry.data.paperTitle}</p>}
+          <div class="article-meta">
+            {dateText && (
+              <time datetime={date?.toISOString()}>
+                {entry.data.date ? dateText : `Updated ${dateText}`}
+              </time>
+            )}
+            {entry.data.tags.map((tag) => <span>{tag}</span>)}
+            {entry.data.paperPdf && <a href={entry.data.paperPdf}>Paper PDF</a>}
+          </div>
+        </header>
+
+        {headings.length > 0 && (
+          <details class="mobile-table-of-contents">
+            <summary>On this page</summary>
+            <TableOfContents headings={headings} />
+          </details>
+        )}
+
+        <div class="article-body">
+          <Content />
+        </div>
+        {entry.data.hasMermaid && <MermaidRenderer />}
+      </article>
+
+      {headings.length > 0 && (
+        <aside class="article-sidebar">
+          <nav class="table-of-contents" aria-label="On this page">
+            <h2>On this page</h2>
+            <TableOfContents headings={headings} />
+          </nav>
+        </aside>
+      )}
+    </div>
+  </main>
+</SiteLayout>

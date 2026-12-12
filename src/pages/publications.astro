@@ -1,0 +1,29 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PublicationList from "../components/PublicationList.astro";
+import { authorNotes, publications } from "../data/publications";
+
+const published = publications.filter((paper) => paper.kind === "publication");
+const manuscripts = publications.filter((paper) => paper.kind === "manuscript");
+---
+
+<SiteLayout title="Publications" current="publications">
+  <main id="main-content" class="single-page page-width">
+    <header class="page-heading">
+      <h1>Publications</h1>
+      <p>Research publications and selected manuscripts.</p>
+    </header>
+
+    <section class="content-section" aria-labelledby="published-title">
+      <div class="section-heading"><h2 id="published-title">Publications</h2></div>
+      <p class="author-note">{authorNotes}</p>
+      <PublicationList items={published} />
+    </section>
+
+    <section class="content-section" aria-labelledby="manuscripts-title">
+      <div class="section-heading"><h2 id="manuscripts-title">Selected Manuscripts</h2></div>
+      <p class="author-note">{authorNotes}</p>
+      <PublicationList items={manuscripts} />
+    </section>
+  </main>
+</SiteLayout>

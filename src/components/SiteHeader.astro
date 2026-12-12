@@ -1,0 +1,53 @@
+---
+interface Props {
+  current: "about" | "publications" | "notes" | "cv" | "projects";
+}
+
+const { current } = Astro.props;
+const items = [
+  { label: "About", href: "/", key: "about" },
+  { label: "Publications", href: "/publications/", key: "publications" },
+  { label: "Notes", href: "/notes/", key: "notes" },
+  { label: "CV", href: "/cv/", key: "cv" },
+  { label: "Projects", href: "/projects/", key: "projects" },
+];
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="/" aria-label="Marcus Tang, About">Marcus Tang</a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+    >
+      <img src="/icons/menu.svg" width="20" height="20" alt="" />
+      <span>Menu</span>
+    </button>
+    <nav id="primary-navigation" class="primary-navigation" aria-label="Primary navigation">
+      {items.map((item) => (
+        <a
+          class="navigation-link"
+          href={item.href}
+          aria-current={current === item.key ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const navigation = document.querySelector<HTMLElement>("#primary-navigation");
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+    navigation?.classList.toggle("is-open", !isOpen);
+  });
+</script>

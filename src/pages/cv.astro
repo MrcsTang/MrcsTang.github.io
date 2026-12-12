@@ -1,0 +1,17 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="CV" current="cv">
+  <main id="main-content" class="single-page page-width">
+    <header class="page-heading page-heading--row">
+      <div>
+        <h1>CV</h1>
+        <p>Curriculum vitae.</p>
+      </div>
+      <a class="download-link" href="/assets/cv/cv.pdf" download>Download PDF</a>
+    </header>
+    <iframe class="cv-preview" src="/assets/cv/cv.pdf#view=FitH" title="Curriculum vitae of Marcus Tang"></iframe>
+    <p class="cv-fallback">If the preview does not load, <a href="/assets/cv/cv.pdf">open the PDF</a>.</p>
+  </main>
+</SiteLayout>
