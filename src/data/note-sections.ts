@@ -20,3 +20,5 @@ export const noteSections = [
     description: "Short observations and unfinished thoughts.",
   },
 ] as const;
+
+export const noteSectionPath = (id: (typeof noteSections)[number]["id"]) => `/notes/sections/${id}/`;

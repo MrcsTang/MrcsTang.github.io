@@ -8,26 +8,39 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ol class="publication-list">
+<ol class="publication-list" role="list">
   {items.map((paper) => (
     <li class="publication-entry">
-      <p class="publication-authors">
-        {paper.authors.map((author, index) => (
-          <span>
-            {index > 0 && (index === paper.authors.length - 1 ? " & " : ", ")}
-            {author.highlight ? <strong>{author.name}</strong> : author.name}
-            {author.equalContribution && <sup>*</sup>}
-            {author.corresponding && <sup>†</sup>}
-          </span>
-        ))}
-      </p>
-      <h3 class="publication-title">{paper.title}</h3>
-      <div class="publication-meta">
-        {paper.status && <span class="publication-status">{paper.status}</span>}
-        <span>{paper.year ? `${paper.venue}, ${paper.year}` : paper.venue}</span>
-        {paper.links.map((link) => (
-          <a href={link.href}>{link.label}</a>
-        ))}
+      <a class="publication-figure" href={paper.figure.src} aria-label={`View full-size ${paper.figure.alt}`}>
+        <img {...paper.figure} loading="lazy" decoding="async" />
+      </a>
+      <div class="publication-details">
+        <h3 class="publication-title">{paper.title}</h3>
+        <p class="publication-authors">
+          {paper.authors.map((author, index) => (
+            <span>
+              {index > 0 && (index === paper.authors.length - 1 ? " & " : ", ")}
+              {author.highlight ? <strong>{author.name}</strong> : author.name}
+              {author.equalContribution && <sup>*</sup>}
+              {author.corresponding && <sup>†</sup>}
+            </span>
+          ))}
+        </p>
+        <div class="publication-meta">
+          <span>{paper.venue}</span>
+          <span class="publication-status">{paper.status}</span>
+        </div>
+        <p class="publication-summary">{paper.summary}</p>
+        <div class="publication-links">
+          {paper.paperLink ? (
+            <a href={paper.paperLink.href} aria-label={`${paper.paperLink.label} for ${paper.title}`}>
+              {paper.paperLink.label}
+            </a>
+          ) : (
+            <span>Paper unavailable</span>
+          )}
+          {paper.codeUrl ? <a href={paper.codeUrl} aria-label={`Code for ${paper.title}`}>Code</a> : <span>Code pending</span>}
+        </div>
       </div>
     </li>
   ))}

@@ -1,0 +1,93 @@
+---
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import { noteSectionPath, noteSections } from "../../../data/note-sections";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+  return noteSections.map((section) => ({
+    params: { section: section.id },
+    props: { section, entries: notes.filter((entry) => entry.data.section === section.id) },
+  }));
+}
+
+const { section, entries } = Astro.props;
+const dateFor = (entry: CollectionEntry<"notes">) => entry.data.date ?? entry.data.updatedAt;
+const formatDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const sortedEntries = [...entries].sort((a, b) => (dateFor(b)?.getTime() ?? 0) - (dateFor(a)?.getTime() ?? 0));
+---
+
+<SiteLayout title={section.title} current="notes" description={section.description}>
+  <main id="main-content" class="single-page page-width">
+    <a class="notes-breadcrumb" href="/notes/">All notes</a>
+    <header class="page-heading">
+      <h1>{section.title}</h1>
+      <p>{section.description}</p>
+    </header>
+
+    <nav class="notes-section-nav" aria-label="Note sections">
+      {noteSections.map((item) => (
+        <a href={noteSectionPath(item.id)} aria-current={item.id === section.id ? "page" : undefined}>{item.title}</a>
+      ))}
+    </nav>
+
+    {sortedEntries.length > 0 ? (
+      <>
+        <div class="note-search" hidden>
+          <label for="note-search">Filter by title or tag</label>
+          <input id="note-search" type="search" autocomplete="off" />
+          <span class="visually-hidden" data-note-results role="status"></span>
+        </div>
+        <p class="empty-state" data-note-empty hidden>No notes match your search.</p>
+        <ul class="note-list" role="list">
+          {sortedEntries.map((entry) => {
+            const date = dateFor(entry);
+            const { slug, title, tags } = entry.data;
+            return (
+              <li class="note-entry" data-note-search-text={[title, ...tags].join(" ").toLowerCase()}>
+                <div>
+                  <h2><a href={`/notes/${slug}/`}>{title}</a></h2>
+                  {tags.length > 0 && <div class="note-tags">{tags.map((tag) => <span>{tag}</span>)}</div>}
+                </div>
+                {date && (
+                  <time datetime={date.toISOString()}>
+                    {entry.data.date ? formatDate.format(date) : `Updated ${formatDate.format(date)}`}
+                  </time>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    ) : (
+      <p class="empty-state">No notes yet.</p>
+    )}
+  </main>
+</SiteLayout>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>("#note-search");
+  if (search) {
+    const entries = document.querySelectorAll<HTMLLIElement>("[data-note-search-text]");
+    const results = document.querySelector("[data-note-results]");
+    const empty = document.querySelector<HTMLElement>("[data-note-empty]");
+
+    const filterNotes = () => {
+      const terms = search.value.trim().toLowerCase().split(/\s+/);
+      let count = 0;
+      for (const entry of entries) {
+        const text = entry.dataset.noteSearchText ?? "";
+        entry.hidden = !terms.every((term) => text.includes(term));
+        if (!entry.hidden) count++;
+      }
+      if (empty) empty.hidden = count > 0;
+      if (results) results.textContent = `${count} ${count === 1 ? "note" : "notes"} found`;
+    };
+
+    search.addEventListener("input", filterNotes);
+    window.addEventListener("pageshow", filterNotes);
+    filterNotes();
+    search.parentElement?.removeAttribute("hidden");
+  }
+</script>

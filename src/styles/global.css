@@ -367,8 +367,7 @@ h3 {
   margin-bottom: 5px;
 }
 
-.section-heading h2,
-.notes-section__heading h2 {
+.section-heading h2 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 26px;
@@ -395,16 +394,47 @@ h3 {
 }
 
 .publication-entry {
+  display: grid;
+  grid-template-columns: clamp(164px, 30%, 278px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 28px);
   border-top: 1px solid var(--color-rule);
-  padding: 17px 0 18px;
+  padding: 21px 0;
 }
 
 .publication-entry:last-child {
   border-bottom: 1px solid var(--color-rule);
 }
 
+.publication-figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 1.58;
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  padding: 8px;
+  background: var(--color-white);
+}
+
+.publication-figure:hover {
+  border-color: var(--color-blue);
+}
+
+.publication-figure img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.publication-details {
+  min-width: 0;
+}
+
 .publication-authors {
-  margin: 0 0 5px;
+  margin: 0 0 7px;
   color: var(--color-muted);
   font-size: 13px;
   line-height: 1.5;
@@ -423,10 +453,10 @@ h3 {
 }
 
 .publication-title {
-  margin: 0 0 7px;
-  font-size: 15.5px;
+  margin: 0 0 5px;
+  font-size: 17px;
   font-weight: 650;
-  line-height: 1.5;
+  line-height: 1.36;
   text-wrap: pretty;
 }
 
@@ -442,6 +472,30 @@ h3 {
 
 .publication-status {
   color: var(--color-violet);
+  font-weight: 600;
+}
+
+.publication-summary {
+  max-width: 74ch;
+  margin: 8px 0 5px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.publication-links a {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
   font-weight: 600;
 }
 
@@ -521,38 +575,106 @@ h3 {
   font-size: 14px;
 }
 
-.notes-sections {
-  margin-top: 12px;
+.notes-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.notes-section {
-  border-top: 1px solid var(--color-rule);
-  padding: 25px 0 30px;
+.notes-directory a {
+  display: grid;
+  height: 100%;
+  align-content: start;
+  justify-items: start;
+  gap: 7px;
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  padding: 20px 22px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  text-decoration: none;
 }
 
-.notes-section:last-child {
-  border-bottom: 1px solid var(--color-rule);
+.notes-directory a:hover,
+.notes-directory li:target a {
+  border-color: var(--color-blue);
 }
 
-.notes-section__heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 12px;
+.notes-directory a:hover h2 {
+  color: var(--color-violet);
+  text-decoration: underline;
 }
 
-.notes-section__heading p {
-  margin: 7px 0 0;
+.notes-directory h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: wrap;
+}
+
+.notes-directory p {
+  margin: 0;
   color: var(--color-muted);
   font-size: 14px;
+  line-height: 1.45;
 }
 
 .notes-count {
-  flex: 0 0 auto;
   color: var(--color-blue);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+.notes-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  border-block: 1px solid var(--color-rule);
+  margin-bottom: 22px;
+}
+
+.notes-section-nav a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.notes-section-nav a[aria-current="page"] {
+  color: var(--color-violet);
+  font-weight: 650;
+  text-decoration-thickness: 2px;
+}
+
+.note-search:not([hidden]) {
+  display: grid;
+  max-width: 340px;
+  gap: 5px;
+  margin-bottom: 22px;
+}
+
+.note-search label {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.note-search input {
+  min-height: 42px;
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  padding: 6px 10px;
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.note-search input:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
 }
 
 .note-list {
@@ -561,7 +683,7 @@ h3 {
   list-style: none;
 }
 
-.note-entry {
+.note-entry:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
@@ -570,19 +692,19 @@ h3 {
   padding: 15px 0;
 }
 
-.note-entry h3 {
+.note-entry h2 {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.45;
 }
 
-.note-entry h3 a {
+.note-entry h2 a {
   color: var(--color-ink);
   text-decoration: none;
 }
 
-.note-entry h3 a:hover {
+.note-entry h2 a:hover {
   color: var(--color-violet);
   text-decoration: underline;
 }
@@ -615,10 +737,20 @@ h3 {
   padding-bottom: 110px;
 }
 
-.back-link {
-  display: inline-block;
-  margin-bottom: 35px;
+.notes-breadcrumb {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--color-muted);
   font-size: 13px;
+}
+
+a.notes-breadcrumb {
+  color: var(--color-blue);
+}
+
+a.notes-breadcrumb:hover {
+  color: var(--color-violet);
 }
 
 .article-layout {
@@ -636,13 +768,6 @@ h3 {
   margin-bottom: 34px;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--color-rule);
-}
-
-.article-section {
-  margin: 0 0 9px;
-  color: var(--color-blue);
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .article-heading h1 {
@@ -1120,8 +1245,7 @@ h3 {
     margin-top: 44px;
   }
 
-  .section-heading h2,
-  .notes-section__heading h2 {
+  .section-heading h2 {
     font-size: 24px;
   }
 
@@ -1156,11 +1280,7 @@ h3 {
     flex-direction: column;
   }
 
-  .notes-section {
-    padding: 22px 0 26px;
-  }
-
-  .note-entry {
+  .note-entry:not([hidden]) {
     grid-template-columns: 1fr;
     gap: 6px;
   }
@@ -1168,10 +1288,6 @@ h3 {
   .article-page {
     padding-top: 26px;
     padding-bottom: 80px;
-  }
-
-  .back-link {
-    margin-bottom: 28px;
   }
 
   .article-layout {
@@ -1235,6 +1351,38 @@ h3 {
 
   .site-footer__inner {
     min-height: 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  .publication-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .publication-figure {
+    aspect-ratio: 1.8;
+  }
+
+  .notes-directory {
+    gap: 10px;
+  }
+
+  .notes-directory a {
+    gap: 6px;
+    padding: 14px 12px;
+  }
+
+  .notes-directory h2 {
+    font-size: 20px;
+  }
+
+  .notes-directory p {
+    font-size: 13px;
+  }
+
+  .notes-section-nav {
+    gap: 0 14px;
   }
 }
 

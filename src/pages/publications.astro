@@ -11,18 +11,16 @@ const manuscripts = publications.filter((paper) => paper.kind === "manuscript");
   <main id="main-content" class="single-page page-width">
     <header class="page-heading">
       <h1>Publications</h1>
-      <p>Research publications and selected manuscripts.</p>
+      <p class="author-note">{authorNotes}</p>
     </header>
 
     <section class="content-section" aria-labelledby="published-title">
-      <div class="section-heading"><h2 id="published-title">Publications</h2></div>
-      <p class="author-note">{authorNotes}</p>
+      <div class="section-heading"><h2 id="published-title">Conference & Journal Papers</h2></div>
       <PublicationList items={published} />
     </section>
 
     <section class="content-section" aria-labelledby="manuscripts-title">
       <div class="section-heading"><h2 id="manuscripts-title">Selected Manuscripts</h2></div>
-      <p class="author-note">{authorNotes}</p>
       <PublicationList items={manuscripts} />
     </section>
   </main>
