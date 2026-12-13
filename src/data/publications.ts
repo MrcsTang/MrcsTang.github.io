@@ -83,8 +83,8 @@ export const publications: Publication[] = [
   {
     title: "GRACE: Graph-Aware Routing Along with Compression for End-to-End Optimization",
     authors: [
+      { name: "Xiaolong Cui", equalContribution: true },
       { name: "Xuebin Tang", highlight: true, equalContribution: true },
-      { name: "Xiaolong Cui", equalContribution: true, corresponding: true },
       { name: "Zixu Wang" },
       { name: "Zhenghao Xu" },
       { name: "Wei Huangfu", corresponding: true },
